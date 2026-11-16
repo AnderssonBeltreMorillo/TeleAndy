@@ -1,0 +1,108 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Parcial2_Peliculas_AnderssonBeltre.MainPage"
+             xmlns:vm="clr-namespace:Parcial2_Peliculas_AnderssonBeltre.ViewModels"
+             Title="TeleAndy + (Plus)"
+             BackgroundColor="Black">
+
+    <ContentPage.BindingContext>
+        <vm:PeliculasViewModel/>
+    </ContentPage.BindingContext>
+
+    <!-- Se eliminó el "Auto" sobrante en RowDefinitions para que la lista ocupe todo el espacio restante -->
+    <Grid Padding="15" RowDefinitions="Auto, Auto, Auto, *" RowSpacing="15">
+
+        <!-- Título Premium (Logo) -->
+        <Image Grid.Row="0"
+               Source="teleandy_logo.png"
+               HeightRequest="80"
+               HorizontalOptions="Center"/>
+
+        <!-- Buscador -->
+        <Frame Grid.Row="1" BackgroundColor="#111111" BorderColor="#C0C0C0" Padding="10" CornerRadius="10">
+            <StackLayout Spacing="10">
+                <Entry Placeholder="Buscar películas..."
+                       Text="{Binding TextoBusqueda, Mode=TwoWay}"
+                       TextColor="White"
+                       PlaceholderColor="#A0A0A0"
+                       FontSize="16"/>
+                <Button Text="🔍 Buscar en TeleAndy+"
+                        Command="{Binding BuscarCommand}"
+                        BackgroundColor="#0056B3"
+                        TextColor="White"
+                        BorderColor="#C0C0C0"
+                        BorderWidth="1"
+                        FontAttributes="Bold"
+                        CornerRadius="8"/>
+            </StackLayout>
+        </Frame>
+
+        <!-- Indicador de carga -->
+        <ActivityIndicator Grid.Row="2"
+                           IsRunning="{Binding EstaBuscando}"
+                           IsVisible="{Binding EstaBuscando}"
+                           Color="#0056B3"/>
+
+        <!-- Lista de películas -->
+        <CollectionView Grid.Row="3"
+                        ItemsSource="{Binding Peliculas}"
+                        SelectionMode="Single"
+                        SelectedItem="{Binding PeliculaSeleccionada, Mode=TwoWay}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10" Margin="0,5" CornerRadius="10" BorderColor="#C0C0C0" BackgroundColor="#1A1A1A">
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PeliculasViewModel}}, Path=SeleccionarPeliculaCommand}"
+                                                  CommandParameter="{Binding .}"/>
+                        </Frame.GestureRecognizers>
+                        <Grid ColumnDefinitions="100,*" ColumnSpacing="15" InputTransparent="True">
+                            <!-- Poster -->
+                            <Image Grid.Column="0"
+                                   Source="{Binding PosterUrl}"
+                                   Aspect="AspectFill"
+                                   HeightRequest="150"
+                                   WidthRequest="100"/>
+
+                            <!-- Información de la película -->
+                            <StackLayout Grid.Column="1" Spacing="8">
+                                <Label Text="{Binding Title}"
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       TextColor="White"
+                                       LineBreakMode="TailTruncation"
+                                       MaxLines="2"/>
+                                <Label Text="{Binding ReleaseDate, StringFormat='Año: {0}'}"
+                                       FontSize="14"
+                                       TextColor="#C0C0C0"/>
+                                <HorizontalStackLayout Spacing="5">
+                                    <Label Text="⭐" FontSize="16"/>
+                                    <Label Text="{Binding VoteAverage, StringFormat='{0:F1}/10'}"
+                                           FontSize="14"
+                                           TextColor="#0056B3"
+                                           FontAttributes="Bold"/>
+                                </HorizontalStackLayout>
+                                <Label Text="{Binding Overview}"
+                                       FontSize="12"
+                                       TextColor="#A0A0A0"
+                                       LineBreakMode="TailTruncation"
+                                       MaxLines="3"/>
+                            </StackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <!-- Sin resultados -->
+            <CollectionView.EmptyView>
+                <StackLayout Padding="30" Spacing="10">
+                    <Label Text="🍿" FontSize="48" HorizontalOptions="Center"/>
+                    <Label Text="Encuentra tu próxima película"
+                           FontSize="16"
+                           HorizontalOptions="Center"
+                           TextColor="#C0C0C0"/>
+                </StackLayout>
+            </CollectionView.EmptyView>
+        </CollectionView>
+    </Grid>
+</ContentPage>
