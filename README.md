@@ -105,7 +105,7 @@ TeleAndy/
 ### Pasos
 1. Clonar el repositorio:
    ```bash
-   git clone [https://github.com/AnderssonBeltreMorillo/TeleAndy.git](https://github.com/AnderssonBeltreMorillo/TeleAndy.git)
+   git clone [https://github.com/AnderssonBeltreMorillo/TeleAndy.git]
    cd TeleAndy
    ```
 2. Abrir la solución `.sln` en **Visual Studio 2022**.
